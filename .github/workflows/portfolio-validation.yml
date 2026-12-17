@@ -14,12 +14,16 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - id: build
+        run: npm run build
+      - id: browser
+        run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Dependency audit
+        if: ${{ !cancelled() }}
         run: npm audit --audit-level=high
       - name: Lighthouse local preview
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: |
           npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
           server=$!
@@ -29,7 +33,7 @@ jobs:
           mkdir -p quality-reports
           npx lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=quality-reports/home.json --quiet
           node -e "const r=require('./quality-reports/home.json'); for(const [k,v] of Object.entries(r.categories)) console.log(k,Math.round(v.score*100))"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: portfolio-quality
