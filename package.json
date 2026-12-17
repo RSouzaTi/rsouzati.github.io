@@ -1,0 +1,30 @@
+{
+  "name": "rs-dev-portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "test:quality": "playwright test tests/quality.spec.ts"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "@playwright/test": "^1.51.1",
+    "@axe-core/playwright": "^4.10.2",
+    "lighthouse": "13.9.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
