@@ -1,0 +1,3 @@
+import {useState,useEffect} from 'react';
+function read(key:string){try{return localStorage.getItem(key)==='true'}catch{return false}}
+export function usePreferences(){const [en,E]=useState(()=>read('rs-en'));const [light,L]=useState(()=>read('rs-light'));useEffect(()=>{try{localStorage.setItem('rs-en',String(en));localStorage.setItem('rs-light',String(light))}catch{}},[en,light]);return {en,E,light,L}}
