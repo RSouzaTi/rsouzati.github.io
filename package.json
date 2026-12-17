@@ -22,7 +22,7 @@
     "@vitejs/plugin-react": "^4.4.0",
     "@playwright/test": "^1.51.1",
     "@axe-core/playwright": "^4.10.2",
-    "lighthouse": "^12.8.2"
+    "lighthouse": "13.9.0"
   },
   "engines": {
     "node": ">=22.12.0"
